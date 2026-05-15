@@ -204,100 +204,12 @@ The three components independently determine:
 
 This yields \(3 \times 2 \times 2 = 12\) possible modes.
 
----
-
-### Tree Scores
-
-#### `score = 1`: Tree Diversity
-
-Classical phylogenetic diversity as defined for rooted phylogenetic trees.
-
-References:
-
-- Pardi & Goldman (2005)
-- Steel (2005)
-
----
-
-#### `score = 2`: Fair Proportion
-
-The Fair Proportion index on trees.
-
-This distributes edge lengths among descendant taxa.
-
----
-
-#### `score = 3`: Shapley
-
-The Shapley value associated with phylogenetic diversity.
-
-Currently only partially implemented.
-
----
-
-### Summarization Methods
-
-#### `summarize = 1`: Weighted Average
-
-Compute the expected value over all extracted trees.
-
-For switching trees, this means:
-
-- enumerate switchings,
-- weight each by its probability,
-- compute the expectation of the selected diversity score.
-
-For LSA trees:
-
-- edge lengths become expected path lengths in the network.
-
----
-
-#### `summarize = 2`: Maximum Likelihood
-
-Use only the single most likely representation.
-
-For switching trees:
-
-- choose the most probable switching.
-
-For LSA trees:
-
-- use maximum-likelihood paths for edge lengths.
-
----
-
-### Extraction Methods
-
-#### `extract = 1`: Lowest Stable Ancestor (LSA) Tree
-
-The network is transformed into a canonical tree structure using dominator relationships.
-
-The topology of the LSA tree is unique.
-
-However, edge lengths must still be derived from paths in the original network:
-
-- either expected path lengths,
-- or maximum-likelihood path lengths.
-
----
-
-#### `extract = 2`: Switching Trees
-
-A switching tree is obtained by resolving each reticulation node into one incoming edge.
-
-A network may contain many switchings.
-
-These switchings naturally induce a probability distribution via inheritance probabilities.
-
----
-
 ## All 12 Tree-Based Modes
 
 <table>
   <tbody>
     <tr>
-      <th colspan="2">Tree Diversity</th>
+      <th colspan="2">[Tree Diversity](#tree_diversity)</th>
     </tr>
     <tr>
       <td>1,1,1</td>
@@ -316,7 +228,7 @@ These switchings naturally induce a probability distribution via inheritance pro
       <td>Tree Diversity on the single most likely switching tree</td>
     </tr>
     <tr>
-      <th colspan="2">Fair Proportion</th>
+      <th colspan="2">[Fair Proportion](#fair_proportion)</th>
     </tr>
     <tr>
       <td>2,1,1</td>
@@ -335,26 +247,82 @@ These switchings naturally induce a probability distribution via inheritance pro
       <td>Fair Proportion on the most likely switching tree</td>
     </tr>
     <tr>
-      <th colspan="2">Shapley (= Fair Proportion for singletons)</th>
+      <th colspan="2">[Shapley](#shapley) (= Fair Proportion for singletons)</th>
     </tr>
     <tr>
       <td>3,1,1</td>
-      <td>Shapley value on the LSA tree using expected path lengths (Currently experimental)</td>
+      <td>Shapley value on the LSA tree using expected path lengths</td>
     </tr>
     <tr>
       <td>3,1,2</td>
-      <td>Expected Shapley value over all switching trees (Currently experimental)</td>
+      <td>Expected Shapley value over all switching trees</td>
     </tr>
     <tr>
       <td>3,2,1</td>
-      <td>Shapley value on the LSA tree using maximum-likelihood path lengths (Currently experimental)</td>
+      <td>Shapley value on the LSA tree using maximum-likelihood path lengths</td>
     </tr>
     <tr>
       <td>3,2,2</td>
-      <td>Shapley value on the most likely switching tree (Currently experimental)</td>
+      <td>Shapley value on the most likely switching tree</td>
     </tr>
   </tbody>
 </table>
+
+
+---
+
+### Tree Scores
+
+#### Tree Diversity (`score = 1`) <a id='tree_diversity'></a>
+
+Classical phylogenetic diversity as defined for rooted phylogenetic trees (see [Pardi & Goldman (2005)](https://doi.org/10.1371/journal.pgen.0010071) and [Steel (2005)](https://doi.org/10.1080/10635150590947023))
+
+#### Fair Proportion (`score = 2`) <a id='fair_proportion'></a>
+
+The Fair Proportion index on trees. This distributes edge lengths among descendant taxa ("offspring").
+
+#### Shapley (`score = 3`) <a id='shapley'></a>
+
+The Shapley value associated with phylogenetic diversity.
+
+---
+
+### Summarization Methods
+
+#### Weighted Average (`summarize = 1`)
+
+Compute the expected value over all extracted trees. For switchings/LSA trees, this means:
+
+|---|---|
+|switching tree | weight each switching by its probability and compute the expectation of the selected diversity score |
+| LSA tree | edge lengths become expected path lengths in the network |
+|---|---|
+
+#### Maximum Likelihood (`summarize = 2`)
+
+Use only the representation/switching/path with maximum probability.
+
+|---|---|
+|switching tree | choose the most probable switching |
+| LSA tree | use maximum-likelihood paths for edge lengths |
+|---|---|
+
+---
+
+### Extraction Methods
+
+#### Lowest Stable Ancestor (LSA) Tree (`extract = 1`)
+
+The network is transformed into a canonical tree structure using [dominator relationships](https://en.wikipedia.org/wiki/Dominator_(graph_theory)).
+The topology of the LSA tree is unique.
+However, edge lengths must still be derived from paths in the original network,
+either expected path lengths (`summarize = 1`) or maximum-likelihood path lengths (`summarize = 2`).
+
+#### Switching Trees (`extract = 2`)
+
+A switching tree is obtained by resolving each reticulation node into one incoming edge.
+A network may contain many switchings.
+These switchings naturally induce a probability distribution via inheritance probabilities.
 
 ---
 
