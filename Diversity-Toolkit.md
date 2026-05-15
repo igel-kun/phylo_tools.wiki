@@ -15,209 +15,14 @@ The toolkit supports:
 The implementation is research-oriented and accompanies several recent papers on diversity measures for phylogenetic networks.
 
 ---
-# Table of Contents
-
-- [Installation](#installation)
-  - [Requirements](#requirements)
-  - [Build Instructions](#build-instructions)
-  - [Optional Build Flags](#optional-build-flags)
-
-- [Input Formats](#input-formats)
-  - [Phylogenetic Networks](#phylogenetic-networks)
-  - [Feature Matrix Format](#feature-matrix-format)
-
-- [Quick Start](#quick-start)
-
-- [Command-Line Overview](#command-line-overview)
-  - [General Flags](#general-flags)
-  - [Direct Network Diversity Scores](#direct-network-diversity-scores)
-  - [Tree-Extraction Based Scores](#tree-extraction-based-scores)
-
-- [Diversity Measures](#diversity-measures)
-  - [Network Diversity (`-nd`)](#network-diversity--nd)
-  - [Network Fair Proportion (`-nf`)](#network-fair-proportion--nf)
-  - [Subnet Diversity (`-ns`)](#subnet-diversity--ns)
-
-- [Tree-Extraction Framework](#tree-extraction-framework)
-  - [Overview](#overview)
-  - [Tree Scores](#tree-scores)
-  - [Summarization Methods](#summarization-methods)
-  - [Extraction Methods](#extraction-methods)
-  - [All 12 Tree-Based Modes](#all-12-tree-based-modes)
-
-- [Feature Diversity](#feature-diversity)
-
-- [Optimization](#optimization)
-  - [Exact Optimization](#exact-optimization)
-  - [Relative Set Sizes](#relative-set-sizes)
-  - [Multiple Solutions](#multiple-solutions)
-  - [Greedy Heuristic](#greedy-heuristic)
-  - [Optimized Algorithms](#optimized-algorithms)
-  - [Verification Mode](#verification-mode)
-
-- [Examples](#examples)
-  - [Given Leaf Set](#examples-given-leaf-set)
-  - [Singleton Scores](#examples-singleton-scores)
-  - [Optimization](#examples-optimization)
-
-- [Algorithmic Notes](#algorithmic-notes)
-
-- [References](#references)
-
-- [Current Status](#current-status)
-
-- [Citation](#citation)
-
-- [License](#license)
-
-- [Authors](#authors)
-
-- [Acknowledgements](#acknowledgements)
-
----
-
-# Installation
-
-## Requirements
-
-The toolkit currently requires:
-
-- `g++-14`
-- `cmake`
-- `make`
-
-No external libraries or dependencies are required.
-
-The codebase uses modern C++20 features extensively.
-
----
-
-## Build Instructions
-
-Clone the repository:
-
-```bash
-git clone <repository-url>
-cd <repository>
-```
-
-Create a build directory:
-
-```bash
-mkdir build
-cd build
-```
-
-Configure the project:
-
-```bash
-cmake ..
-```
-
-Compile:
-
-```bash
-make -j
-```
-
-The main executable will be generated as:
-
-```bash
-./diversity
-```
-
----
-
-## Optional Build Flags
-
-The project exposes several optional CMake configuration flags.
-
-Examples:
-
-```bash
-cmake -DDEBUG=ON ..
-cmake -DASAN=ON ..
-cmake -DSTATIC=ON ..
-```
-
-### Available Build Options
-
-| Option | Meaning |
-|---|---|
-| `DEBUG` | Enable debug mode |
-| `ASAN` | Enable AddressSanitizer |
-| `STATIC` | Produce statically linked binaries |
-| `GRAPHITE` | Enable Graphite loop optimizations |
-| `STATISTICS` | Collect algorithmic statistics |
-| `DFSCORO` | Enable coroutine-based DFS implementation |
-| `FATAL` | Stop compilation after first fatal warning |
-
----
-
-### Debug Builds
-
-A debug build enables:
-
-- additional runtime assertions,
-- extensive diagnostics,
-- optional brute-force verification support,
-- AddressSanitizer integration.
-
-Example:
-
-```bash
-cmake -DDEBUG=ON -DASAN=ON ..
-```
-
----
-
-### Static Builds
-
-To produce statically linked binaries:
-
-```bash
-cmake -DSTATIC=ON ..
-```
-
-This may improve portability when deploying binaries across systems.
-
----
-
-### Performance-Oriented Builds
-
-Release builds automatically enable aggressive optimization flags including:
-
-- `-Ofast`
-- `-march=native`
-
-Optional Graphite optimizations may additionally be enabled via:
-
-```bash
-cmake -DGRAPHITE=ON ..
-```
-
-These optimizations may improve performance for some large optimization workloads.
-
-
----
 
 # Input Formats
 
-# Phylogenetic Networks
+## Networks
 
-Networks are read in **extended Newick format**.
+Networks are in [extended newick](https://github.com/igel-kun/phylo_tools/wiki/Extended-Newick-Format) format.
 
-Leaves must be annotated with taxon names.
-
-Example:
-
-```text
-(A,B,C);
-```
-
----
-
-## Edge Annotations
+### Program Specific Edge Data
 
 Edges may carry:
 
@@ -246,25 +51,12 @@ Defaults:
 - missing weights default to `0`
 - missing inheritance probabilities default to `1`
 
----
 
-## Reticulation Nodes
-
-Standard extended Newick reticulation syntax is supported.
-
-Example:
-
-```text
-((A,(B)#H1),(#H1,C));
-```
-
----
-
-# Feature Matrix Format
+## Feature Matrix Format
 
 Using `-f`, the input file is interpreted as a feature matrix instead of a phylogenetic network.
 
-## Format
+### Format
 
 - one taxon per line,
 - whitespace-separated columns,
@@ -291,19 +83,19 @@ Both binary and weighted features are supported.
 Compute the network diversity of a given taxon set:
 
 ```bash
-./diversity -nd -l l7,l10,t9 network.txt
+./diversity -nd -l l7,l10,t9 network.nw
 ```
 
 Compute singleton scores:
 
 ```bash
-./diversity -nd -s network.txt
+./diversity -nd -s network.nw
 ```
 
 Optimize diversity for 30% of taxa:
 
 ```bash
-./diversity -t 1,1,2 network.txt 30%
+./diversity -t 1,1,2 network.nw 30%
 ```
 
 ---
@@ -646,7 +438,7 @@ By default, optimization is exact.
 Example:
 
 ```bash
-./diversity -nd network.txt 5
+./diversity -nd network.nw 5
 ```
 
 This computes a size-5 taxon set maximizing the selected diversity score.
@@ -660,7 +452,7 @@ Appending `%` interprets the value relative to the number of taxa.
 Example:
 
 ```bash
-./diversity -nd network.txt 25%
+./diversity -nd network.nw 25%
 ```
 
 ---
@@ -710,7 +502,7 @@ This is mainly useful for debugging and validation.
 # Examples: Given Leaf Set
 
 ```bash
-./diversity -nd -l l7,l10,t9 networks_081.txt
+./diversity -nd -l l7,l10,t9 network.nw
 ```
 
 Output:
@@ -727,7 +519,7 @@ score = 8
 # Examples: Singleton Scores
 
 ```bash
-./diversity -nd -s networks_081.txt
+./diversity -nd -s network.nw
 ```
 
 Output:
@@ -746,7 +538,7 @@ l13:   4.65077
 # Examples: Optimization
 
 ```bash
-./diversity -t 1,1,2 networks_081.txt 30%
+./diversity -t 1,1,2 network.nw 30%
 ```
 
 Output:
