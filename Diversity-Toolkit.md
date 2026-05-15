@@ -35,21 +35,22 @@ Syntax:
 :weight::inheritance_probability
 ```
 
-Example:
-
-```text
-(a,b):0.5::0.12
-```
-
-Interpretation:
-
-- edge weight = `0.5`
-- inheritance probability = `0.12`
-
 Defaults:
 
 - missing weights default to `0`
 - missing inheritance probabilities default to `1`
+
+Example:
+
+```text
+((a,b):0.5::0.12,c:0.1);
+```
+
+- edge weight of the edge above the cherry `(a,b)` = `0.5`
+- edge weight of the edge above the leaf `c` = `0.1`
+- all other edge weights are `0`
+- inheritance probability of that edge = `0.12`
+- all other inheritance probabilities are `1`
 
 
 ## Feature Matrix Format
@@ -73,36 +74,14 @@ taxon3  x  1 1 0
 ```
 
 Feature values are floating-point numbers.
-
-Both binary and weighted features are supported.
-
----
-
-# Quick Start
-
-Compute the network diversity of a given taxon set:
-
-```bash
-./diversity -nd -l l7,l10,t9 network.nw
-```
-
-Compute singleton scores:
-
-```bash
-./diversity -nd -s network.nw
-```
-
-Optimize diversity for 30% of taxa:
-
-```bash
-./diversity -t 1,1,2 network.nw 30%
-```
+The feature diversity of a set of features is the sum over all features of the maximum value of that feature occuring in the set.
+Thus, both binary and weighted features are supported.
 
 ---
 
 # Command-Line Overview
 
-# General Flags
+## General Flags
 
 | Flag | Meaning |
 |---|---|
@@ -159,7 +138,7 @@ Detailed explanations of all modes are given in:
 
 # Diversity Measures
 
-# Network Diversity (`-nd`)
+## Network Diversity (`-nd`)
 
 Network Diversity is a phylogenetic diversity measure defined directly on phylogenetic networks.
 
@@ -176,7 +155,7 @@ Reference:
 
 ---
 
-# Network Fair Proportion (`-nf`)
+## Network Fair Proportion (`-nf`)
 
 A network generalization of the classical Fair Proportion index known from phylogenetic trees.
 
@@ -184,7 +163,7 @@ This measure distributes edge contributions among descendant taxa while accounti
 
 ---
 
-# Subnet Diversity (`-ns`)
+## Subnet Diversity (`-ns`)
 
 Subnet Diversity is the sum of the branch lengths of all edges that can reach at least one selected taxon.
 
@@ -197,9 +176,9 @@ Unlike Network Diversity, no inheritance probabilities are used.
 
 ---
 
-# Tree-Extraction Framework
+## Tree-Extraction Framework
 
-# Overview
+### Overview
 
 Many diversity concepts are naturally defined on trees rather than networks.
 
@@ -227,9 +206,9 @@ This yields \(3 \times 2 \times 2 = 12\) possible modes.
 
 ---
 
-# Tree Scores
+### Tree Scores
 
-## `score = 1`: Tree Diversity
+#### `score = 1`: Tree Diversity
 
 Classical phylogenetic diversity as defined for rooted phylogenetic trees.
 
@@ -240,7 +219,7 @@ References:
 
 ---
 
-## `score = 2`: Fair Proportion
+#### `score = 2`: Fair Proportion
 
 The Fair Proportion index on trees.
 
@@ -248,7 +227,7 @@ This distributes edge lengths among descendant taxa.
 
 ---
 
-## `score = 3`: Shapley
+#### `score = 3`: Shapley
 
 The Shapley value associated with phylogenetic diversity.
 
@@ -256,9 +235,9 @@ Currently only partially implemented.
 
 ---
 
-# Summarization Methods
+### Summarization Methods
 
-## `summarize = 1`: Weighted Average
+#### `summarize = 1`: Weighted Average
 
 Compute the expected value over all extracted trees.
 
@@ -274,7 +253,7 @@ For LSA trees:
 
 ---
 
-## `summarize = 2`: Maximum Likelihood
+#### `summarize = 2`: Maximum Likelihood
 
 Use only the single most likely representation.
 
@@ -288,9 +267,9 @@ For LSA trees:
 
 ---
 
-# Extraction Methods
+### Extraction Methods
 
-## `extract = 1`: Lowest Stable Ancestor (LSA) Tree
+#### `extract = 1`: Lowest Stable Ancestor (LSA) Tree
 
 The network is transformed into a canonical tree structure using dominator relationships.
 
@@ -303,7 +282,7 @@ However, edge lengths must still be derived from paths in the original network:
 
 ---
 
-## `extract = 2`: Switching Trees
+#### `extract = 2`: Switching Trees
 
 A switching tree is obtained by resolving each reticulation node into one incoming edge.
 
@@ -313,93 +292,30 @@ These switchings naturally induce a probability distribution via inheritance pro
 
 ---
 
-# All 12 Tree-Based Modes
+## All 12 Tree-Based Modes
 
-## `-t 1,1,1`
-
-Tree Diversity on the LSA tree using expected path lengths.
-
----
-
-## `-t 1,1,2`
-
-Expected Tree Diversity over all switching trees.
-
-This computes:
-
-\[
-\mathbb{E}[\text{Tree Diversity}]
-\]
-
-over the switching distribution.
-
----
-
-## `-t 1,2,1`
-
-Tree Diversity on the LSA tree using maximum-likelihood path lengths.
-
----
-
-## `-t 1,2,2`
-
-Tree Diversity on the single most likely switching tree.
-
----
-
-## `-t 2,1,1`
-
-Fair Proportion on the LSA tree using expected path lengths.
-
----
-
-## `-t 2,1,2`
-
-Expected Fair Proportion over all switching trees.
-
----
-
-## `-t 2,2,1`
-
-Fair Proportion on the LSA tree using maximum-likelihood path lengths.
-
----
-
-## `-t 2,2,2`
-
-Fair Proportion on the most likely switching tree.
-
----
-
-## `-t 3,1,1`
-
-Shapley value on the LSA tree using expected path lengths.
-
-Currently experimental.
-
----
-
-## `-t 3,1,2`
-
-Expected Shapley value over all switching trees.
-
-Currently experimental.
-
----
-
-## `-t 3,2,1`
-
-Shapley value on the LSA tree using maximum-likelihood path lengths.
-
-Currently experimental.
-
----
-
-## `-t 3,2,2`
-
-Shapley value on the most likely switching tree.
-
-Currently experimental.
+|---|---|
+| Tree Diversity |
+|------|
+|`1,1,1`| Tree Diversity on the LSA tree using expected path lengths |
+|`1,1,2`| Expected Tree Diversity over all switching trees, i.e. \[ \mathbb{E}[\text{Tree Diversity}] \] over the switching distribution |
+|`1,2,1`| Tree Diversity on the LSA tree using maximum-likelihood path lengths |
+|`1,2,2`| Tree Diversity on the single most likely switching tree |
+|------|
+| Fair Proportion |
+|------|
+|`2,1,1`| Fair Proportion on the LSA tree using expected path lengths |
+|`2,1,2`| Expected Fair Proportion over all switching trees |
+|`2,2,1`| Fair Proportion on the LSA tree using maximum-likelihood path lengths |
+|`2,2,2`| Fair Proportion on the most likely switching tree |
+|------|
+| Shapley (= Fair Proportion for singletons) |
+|------|
+|`3,1,1`| Shapley value on the LSA tree using expected path lengths (Currently experimental) |
+|`3,1,2`| Expected Shapley value over all switching trees (Currently experimental) |
+|`3,2,1`| Shapley value on the LSA tree using maximum-likelihood path lengths (Currently experimental) |
+|`3,2,2`| Shapley value on the most likely switching tree (Currently experimental) |
+|---|---|
 
 ---
 
