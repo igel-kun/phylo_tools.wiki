@@ -109,38 +109,13 @@ Thus, both binary and weighted features are supported.
 
 ---
 
-# Tree-Extraction Based Scores
-
-The general syntax is:
-
-```bash
--t score,summarize,extract
-```
-
-Example:
-
-```bash
--t 1,1,2
-```
-
-Meaning:
-
-- score = Tree Diversity,
-- summarize = weighted average,
-- extract = switching trees.
-
-Detailed explanations of all modes are given in:
-
-- [Overview](#overview)
-- [All 12 Tree-Based Modes](#all-12-tree-based-modes)
-
----
-
 # Diversity Measures
+
+For an overview over most of the measures considered here, see [Wicke & Fischer (2018)](https://doi.org/10.1016/j.mbs.2018.02.005).
 
 ## Network Diversity (`-nd`)
 
-Network Diversity is a phylogenetic diversity measure defined directly on phylogenetic networks.
+[Network Diversity](https://arxiv.org/abs/2405.01091) is a phylogenetic diversity measure defined directly on phylogenetic networks.
 
 Informally:
 
@@ -148,10 +123,6 @@ Informally:
 - weighted by the probability that a feature arising on that edge survives in at least one selected taxon.
 
 Inheritance probabilities on reticulation edges are explicitly taken into account.
-
-Reference:
-
-- van Iersel et al. (2025)
 
 ---
 
