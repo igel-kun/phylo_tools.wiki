@@ -7,7 +7,7 @@ Welcome to the phylo_tools wiki!
 # Example Programs
 Here's some information about currently existing example programs:
 
-- diversity toolkit
+- [diversity toolkit](https://github.com/igel-kun/phylo_tools/wiki/Diversity-Toolkit)
 
 # Input Format
 
