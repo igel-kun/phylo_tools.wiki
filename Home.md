@@ -1,8 +1,8 @@
 Welcome to the phylo_tools wiki!
 
 # TOC
-[examples](#example_programs)
-[input format](#input_format)
+- [examples](#example_programs)
+- [input format](#input_format)
 
 # Example Programs
 Here's some information about currently existing example programs:
