@@ -393,7 +393,7 @@ This is mainly useful for debugging and validation.
 
 # Examples
 
-# Examples: Given Leaf Set
+### Examples: Given Leaf Set
 
 ```bash
 ./diversity -nd -l l7,l10,t9 network.nw
@@ -408,9 +408,8 @@ computing diversity score of leaves [l7 l10 t9]
 score = 8
 ```
 
----
 
-# Examples: Singleton Scores
+### Examples: Singleton Scores
 
 ```bash
 ./diversity -nd -s network.nw
@@ -427,9 +426,8 @@ l8:    4.01193
 l13:   4.65077
 ```
 
----
 
-# Examples: Optimization
+### Examples: Optimization
 
 ```bash
 ./diversity -t 1,1,2 network.nw 30%
@@ -444,7 +442,6 @@ computing optimal diversity score obtainable with 5 leaves
 solution with diversity 7.23: [l24 l23 l14 l8 l13]
 ```
 
----
 
 # Algorithmic Notes
 
@@ -469,46 +466,6 @@ The exact algorithm used depends on the selected diversity measure and optimizat
 
 ---
 
-# References
-
-## Papers
-
-### Classical Phylogenetic Diversity
-
-- Pardi, F. & Goldman, N. (2005)  
-  *Species choice for comparative genomics: being greedy works.*  
-  https://doi.org/10.1371/journal.pgen.0010071
-
-- Steel, M. (2005)  
-  *Phylogenetic diversity and the greedy algorithm.*  
-  https://doi.org/10.1080/10635150590947023
-
----
-
-### Fair Proportion / Shapley
-
-- Fuchs, M. & Jin, E. Y. (2015)  
-  *Equality of Shapley value and Fair Proportion Index in phylogenetic trees.*  
-  https://doi.org/10.1007/s00285-014-0853-0
-
----
-
-### Phylogenetic Networks
-
-- Faller, B. & Wu, T. (2018)  
-  *Ancestral recombination graphs, tree-based networks, and their applications.*  
-  https://doi.org/10.1016/j.mbs.2018.02.005
-
-- van Iersel et al. (2025a)  
-  *Network Diversity.*  
-  To appear in Proc. RECOMB-CG 2025.
-
-- van Iersel et al. (2025b)  
-  *Optimization problems for phylogenetic diversity on networks.*  
-  https://doi.org/10.4230/LIPIcs.WABI.2025.15
-
----
-
 # Current Status
 
 The toolkit is actively evolving.
@@ -517,7 +474,6 @@ Currently incomplete or experimental:
 
 - `-si`
 - `-ms`
-- parts of the Shapley framework,
 - greedy optimization (`-g`).
 
 Additional diversity measures and optimization algorithms are planned.
@@ -534,22 +490,17 @@ A dedicated software citation entry can be added once the project receives a sta
 
 # License
 
-Add your preferred license information here.
-
-Examples:
-
-- GPLv3
-- MIT
-- BSD-3-Clause
+TODO
+- CeCILL
 
 ---
 
 # Authors
 
-Add author and affiliation information here.
+TODO
 
 ---
 
 # Acknowledgements
 
-Add collaborators, funding agencies, and related projects here.
+TODO
