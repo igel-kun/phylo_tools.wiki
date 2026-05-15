@@ -16,37 +16,63 @@ The toolkit supports:
 The implementation is research-oriented and accompanies several recent papers on diversity measures for phylogenetic networks.
 
 ---
-
 # Table of Contents
 
 - [Installation](#installation)
+  - [Requirements](#requirements)
+  - [Build Instructions](#build-instructions)
+  - [Optional Build Flags](#optional-build-flags)
+
 - [Input Formats](#input-formats)
   - [Phylogenetic Networks](#phylogenetic-networks)
-  - [Feature Matrices](#feature-matrix-format)
+  - [Feature Matrix Format](#feature-matrix-format)
+
 - [Quick Start](#quick-start)
+
 - [Command-Line Overview](#command-line-overview)
   - [General Flags](#general-flags)
   - [Direct Network Diversity Scores](#direct-network-diversity-scores)
   - [Tree-Extraction Based Scores](#tree-extraction-based-scores)
+
 - [Diversity Measures](#diversity-measures)
-  - [Network Diversity](#network-diversity--nd)
-  - [Subnet Diversity](#subnet-diversity--ns)
-  - [Network Fair Proportion](#network-fair-proportion--nf)
+  - [Network Diversity (`-nd`)](#network-diversity--nd)
+  - [Network Fair Proportion (`-nf`)](#network-fair-proportion--nf)
+  - [Subnet Diversity (`-ns`)](#subnet-diversity--ns)
+
 - [Tree-Extraction Framework](#tree-extraction-framework)
   - [Overview](#overview)
   - [Tree Scores](#tree-scores)
   - [Summarization Methods](#summarization-methods)
   - [Extraction Methods](#extraction-methods)
   - [All 12 Tree-Based Modes](#all-12-tree-based-modes)
+
 - [Feature Diversity](#feature-diversity)
+
 - [Optimization](#optimization)
+  - [Exact Optimization](#exact-optimization)
+  - [Relative Set Sizes](#relative-set-sizes)
+  - [Multiple Solutions](#multiple-solutions)
+  - [Greedy Heuristic](#greedy-heuristic)
+  - [Optimized Algorithms](#optimized-algorithms)
+  - [Verification Mode](#verification-mode)
+
 - [Examples](#examples)
+  - [Given Leaf Set](#examples-given-leaf-set)
+  - [Singleton Scores](#examples-singleton-scores)
+  - [Optimization](#examples-optimization)
+
 - [Algorithmic Notes](#algorithmic-notes)
+
 - [References](#references)
+
 - [Current Status](#current-status)
+
 - [Citation](#citation)
+
 - [License](#license)
+
 - [Authors](#authors)
+
 - [Acknowledgements](#acknowledgements)
 
 ---
@@ -55,26 +81,47 @@ The implementation is research-oriented and accompanies several recent papers on
 
 ## Requirements
 
+The toolkit currently requires:
+
 - `g++-14`
 - `cmake`
 - `make`
 
-No external libraries are required.
+No external libraries or dependencies are required.
+
+The codebase uses modern C++20 features extensively.
 
 ---
 
 ## Build Instructions
 
+Clone the repository:
+
 ```bash
 git clone <repository-url>
 cd <repository>
+```
+
+Create a build directory:
+
+```bash
 mkdir build
 cd build
+```
+
+Configure the project:
+
+```bash
 cmake ..
+```
+
+Compile:
+
+```bash
 make -j
 ```
 
-The main executable is:
+The main executable will be generated as:
 
 ```bash
 ./diversity
@@ -84,6 +131,8 @@ The main executable is:
 
 ## Optional Build Flags
 
+The project exposes several optional CMake configuration flags.
+
 Examples:
 
 ```bash
@@ -91,6 +140,8 @@ cmake -DDEBUG=ON ..
 cmake -DASAN=ON ..
 cmake -DSTATIC=ON ..
 ```
+
+### Available Build Options
 
 | Option | Meaning |
 |---|---|
@@ -100,6 +151,54 @@ cmake -DSTATIC=ON ..
 | `GRAPHITE` | Enable Graphite loop optimizations |
 | `STATISTICS` | Collect algorithmic statistics |
 | `DFSCORO` | Enable coroutine-based DFS implementation |
+| `FATAL` | Stop compilation after first fatal warning |
+
+---
+
+### Debug Builds
+
+A debug build enables:
+
+- additional runtime assertions,
+- extensive diagnostics,
+- optional brute-force verification support,
+- AddressSanitizer integration.
+
+Example:
+
+```bash
+cmake -DDEBUG=ON -DASAN=ON ..
+```
+
+---
+
+### Static Builds
+
+To produce statically linked binaries:
+
+```bash
+cmake -DSTATIC=ON ..
+```
+
+This may improve portability when deploying binaries across systems.
+
+---
+
+### Performance-Oriented Builds
+
+Release builds automatically enable aggressive optimization flags including:
+
+- `-Ofast`
+- `-march=native`
+
+Optional Graphite optimizations may additionally be enabled via:
+
+```bash
+cmake -DGRAPHITE=ON ..
+```
+
+These optimizations may improve performance for some large optimization workloads.
+
 
 ---
 
