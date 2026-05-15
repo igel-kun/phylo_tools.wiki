@@ -1,4 +1,3 @@
-````markdown
 # Phylogenetic Diversity Toolkit
 
 A command-line toolkit for computing and optimizing diversity measures on phylogenetic trees, phylogenetic networks, and feature matrices.
@@ -868,4 +867,3 @@ Add author and affiliation information here.
 # Acknowledgements
 
 Add collaborators, funding agencies, and related projects here.
-````
