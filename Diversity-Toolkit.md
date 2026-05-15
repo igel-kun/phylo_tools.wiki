@@ -294,66 +294,64 @@ These switchings naturally induce a probability distribution via inheritance pro
 
 ## All 12 Tree-Based Modes
 
-<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+<table>
   <tbody>
     <tr>
-      <th colspan="2" style="background-color: #f2f2f2; padding: 8px;">Tree Diversity</th>
+      <th colspan="2">Tree Diversity</th>
     </tr>
     <tr>
-      <td style="padding: 8px; width: 15%;"><code>1,1,1</code></td>
-      <td style="padding: 8px;">Tree Diversity on the LSA tree using expected path lengths</td>
+      <td>1,1,1</td>
+      <td>Tree Diversity on the LSA tree using expected path lengths</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>1,1,2</code></td>
-      <td style="padding: 8px;">Expected Tree Diversity over all switching trees, i.e. E[Tree Diversity] over the switching distribution</td>
+      <td>1,1,2</td>
+      <td>Expected Tree Diversity over all switching trees, i.e. E[Tree Diversity] over the switching distribution</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>1,2,1</code></td>
-      <td style="padding: 8px;">Tree Diversity on the LSA tree using maximum-likelihood path lengths</td>
+      <td>1,2,1</td>
+      <td>Tree Diversity on the LSA tree using maximum-likelihood path lengths</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>1,2,2</code></td>
-      <td style="padding: 8px;">Tree Diversity on the single most likely switching tree</td>
-    </tr>
-
-    <tr>
-      <th colspan="2" style="background-color: #f2f2f2; padding: 8px;">Fair Proportion</th>
+      <td>1,2,2</td>
+      <td>Tree Diversity on the single most likely switching tree</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>2,1,1</code></td>
-      <td style="padding: 8px;">Fair Proportion on the LSA tree using expected path lengths</td>
+      <th colspan="2">Fair Proportion</th>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>2,1,2</code></td>
-      <td style="padding: 8px;">Expected Fair Proportion over all switching trees</td>
+      <td>2,1,1</td>
+      <td>Fair Proportion on the LSA tree using expected path lengths</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>2,2,1</code></td>
-      <td style="padding: 8px;">Fair Proportion on the LSA tree using maximum-likelihood path lengths</td>
+      <td>2,1,2</td>
+      <td>Expected Fair Proportion over all switching trees</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>2,2,2</code></td>
-      <td style="padding: 8px;">Fair Proportion on the most likely switching tree</td>
-    </tr>
-
-    <tr>
-      <th colspan="2" style="background-color: #f2f2f2; padding: 8px;">Shapley (= Fair Proportion for singletons)</th>
+      <td>2,2,1</td>
+      <td>Fair Proportion on the LSA tree using maximum-likelihood path lengths</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>3,1,1</code></td>
-      <td style="padding: 8px;">Shapley value on the LSA tree using expected path lengths (Currently experimental)</td>
+      <td>2,2,2</td>
+      <td>Fair Proportion on the most likely switching tree</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>3,1,2</code></td>
-      <td style="padding: 8px;">Expected Shapley value over all switching trees (Currently experimental)</td>
+      <th colspan="2">Shapley (= Fair Proportion for singletons)</th>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>3,2,1</code></td>
-      <td style="padding: 8px;">Shapley value on the LSA tree using maximum-likelihood path lengths (Currently experimental)</td>
+      <td>3,1,1</td>
+      <td>Shapley value on the LSA tree using expected path lengths (Currently experimental)</td>
     </tr>
     <tr>
-      <td style="padding: 8px;"><code>3,2,2</code></td>
-      <td style="padding: 8px;">Shapley value on the most likely switching tree (Currently experimental)</td>
+      <td>3,1,2</td>
+      <td>Expected Shapley value over all switching trees (Currently experimental)</td>
+    </tr>
+    <tr>
+      <td>3,2,1</td>
+      <td>Shapley value on the LSA tree using maximum-likelihood path lengths (Currently experimental)</td>
+    </tr>
+    <tr>
+      <td>3,2,2</td>
+      <td>Shapley value on the most likely switching tree (Currently experimental)</td>
     </tr>
   </tbody>
 </table>
