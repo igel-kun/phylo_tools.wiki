@@ -294,6 +294,17 @@ These switchings naturally induce a probability distribution via inheritance pro
 
 ## All 12 Tree-Based Modes
 
+<table>
+  <tr>
+    <td>One</td>
+    <td>Two</td>
+  </tr>
+  <tr>
+    <td colspan="2">Three</td>
+  </tr>
+</table>
+
+
 |---|---|
 | Tree Diversity |
 |------|
