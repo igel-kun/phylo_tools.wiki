@@ -294,39 +294,69 @@ These switchings naturally induce a probability distribution via inheritance pro
 
 ## All 12 Tree-Based Modes
 
-<table>
-  <tr>
-    <td>One</td>
-    <td>Two</td>
-  </tr>
-  <tr>
-    <td colspan="2">Three</td>
-  </tr>
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <tbody>
+    <tr>
+      <th colspan="2" style="background-color: #f2f2f2; padding: 8px;">Tree Diversity</th>
+    </tr>
+    <tr>
+      <td style="padding: 8px; width: 15%;"><code>1,1,1</code></td>
+      <td style="padding: 8px;">Tree Diversity on the LSA tree using expected path lengths</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>1,1,2</code></td>
+      <td style="padding: 8px;">Expected Tree Diversity over all switching trees, i.e. E[Tree Diversity] over the switching distribution</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>1,2,1</code></td>
+      <td style="padding: 8px;">Tree Diversity on the LSA tree using maximum-likelihood path lengths</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>1,2,2</code></td>
+      <td style="padding: 8px;">Tree Diversity on the single most likely switching tree</td>
+    </tr>
+
+    <tr>
+      <th colspan="2" style="background-color: #f2f2f2; padding: 8px;">Fair Proportion</th>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>2,1,1</code></td>
+      <td style="padding: 8px;">Fair Proportion on the LSA tree using expected path lengths</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>2,1,2</code></td>
+      <td style="padding: 8px;">Expected Fair Proportion over all switching trees</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>2,2,1</code></td>
+      <td style="padding: 8px;">Fair Proportion on the LSA tree using maximum-likelihood path lengths</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>2,2,2</code></td>
+      <td style="padding: 8px;">Fair Proportion on the most likely switching tree</td>
+    </tr>
+
+    <tr>
+      <th colspan="2" style="background-color: #f2f2f2; padding: 8px;">Shapley (= Fair Proportion for singletons)</th>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>3,1,1</code></td>
+      <td style="padding: 8px;">Shapley value on the LSA tree using expected path lengths (Currently experimental)</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>3,1,2</code></td>
+      <td style="padding: 8px;">Expected Shapley value over all switching trees (Currently experimental)</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>3,2,1</code></td>
+      <td style="padding: 8px;">Shapley value on the LSA tree using maximum-likelihood path lengths (Currently experimental)</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px;"><code>3,2,2</code></td>
+      <td style="padding: 8px;">Shapley value on the most likely switching tree (Currently experimental)</td>
+    </tr>
+  </tbody>
 </table>
-
-
-|---|---|
-| Tree Diversity |
-|------|
-|`1,1,1`| Tree Diversity on the LSA tree using expected path lengths |
-|`1,1,2`| Expected Tree Diversity over all switching trees, i.e. \[ \mathbb{E}[\text{Tree Diversity}] \] over the switching distribution |
-|`1,2,1`| Tree Diversity on the LSA tree using maximum-likelihood path lengths |
-|`1,2,2`| Tree Diversity on the single most likely switching tree |
-|------|
-| Fair Proportion |
-|------|
-|`2,1,1`| Fair Proportion on the LSA tree using expected path lengths |
-|`2,1,2`| Expected Fair Proportion over all switching trees |
-|`2,2,1`| Fair Proportion on the LSA tree using maximum-likelihood path lengths |
-|`2,2,2`| Fair Proportion on the most likely switching tree |
-|------|
-| Shapley (= Fair Proportion for singletons) |
-|------|
-|`3,1,1`| Shapley value on the LSA tree using expected path lengths (Currently experimental) |
-|`3,1,2`| Expected Shapley value over all switching trees (Currently experimental) |
-|`3,2,1`| Shapley value on the LSA tree using maximum-likelihood path lengths (Currently experimental) |
-|`3,2,2`| Shapley value on the most likely switching tree (Currently experimental) |
-|---|---|
 
 ---
 
