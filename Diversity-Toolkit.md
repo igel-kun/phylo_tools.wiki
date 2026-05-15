@@ -325,7 +325,7 @@ That is:
 
 The toolkit supports several optimization modes.
 
-## Exact Optimization
+### Exact Optimization
 
 By default, optimization is exact.
 
@@ -339,7 +339,7 @@ This computes a size-5 taxon set maximizing the selected diversity score.
 
 ---
 
-## Relative Set Sizes
+### Relative Set Sizes
 
 Appending `%` interprets the value relative to the number of taxa.
 
@@ -351,7 +351,7 @@ Example:
 
 ---
 
-## Multiple Solutions
+### Multiple Solutions
 
 Use:
 
@@ -363,7 +363,7 @@ to request the top `k` solutions.
 
 ---
 
-## Greedy Heuristic
+### Greedy Heuristic
 
 The `-g` flag switches to iterative greedy selection.
 
@@ -371,7 +371,7 @@ This mode is currently only partially implemented.
 
 ---
 
-## Optimized Algorithms
+### Optimized Algorithms
 
 The `-c` flag enables specialized algorithms where available.
 
@@ -383,7 +383,7 @@ Examples include:
 
 ---
 
-## Verification Mode
+### Verification Mode
 
 The `-cv` flag verifies optimized computations against brute-force implementations.
 
