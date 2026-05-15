@@ -1,5 +1,3 @@
-# Installation
-
 ## Requirements
 
 The toolkit currently requires:
