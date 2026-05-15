@@ -7,6 +7,16 @@ Example:
 ```text
 (A,B,C);
 ```
+## Reticulation Nodes
+
+Standard extended Newick reticulation syntax is supported.
+
+Example:
+
+```text
+((A,(B)#H1),(#H1,C));
+```
+
 
 ## Node Data
 
